@@ -1,3 +1,29 @@
+#' Tabla resumen de temperatura
+#'
+#' Genera una tabla con las medidas resumen de la temperatura de
+#' abrigo a 150 cm para una o mas estaciones meteorologicas.
+#' Descarga los datos si los archivos no existen y calcula las
+#' medidas resumen para cada estacion.
+#'
+#' @param estaciones Vector de caracteres con los identificadores
+#'   de las estaciones meteorologicas.
+#' @param carpeta Cadena de caracteres que indica la carpeta donde
+#'   se guardan los archivos CSV. Por defecto es "datos".
+#'
+#' @return Un tibble con la cantidad de observaciones validas,
+#'   el minimo, el maximo, la media, la mediana y la desviacion
+#'   estandar de la temperatura para cada estacion.
+#'
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' tabla_resumen_temperatura("NH0437")
+#' tabla_resumen_temperatura(c("NH0437", "NH0472"))
+#' tabla_resumen_temperatura(c("NH0437", "NH0472"),
+#'                          carpeta = "data-raw")
+#' }
+
 tabla_resumen_temperatura <- function(estaciones, carpeta = "datos") {
   
   # Lista donde guardar los datos

@@ -1,3 +1,25 @@
+#' Leer datos de una estacion meteorologica
+#'
+#' Descarga y lee los datos de una estacion meteorologica del INTA.
+#' Si el archivo ya existe en la ruta indicada, lo lee directamente.
+#' Si la carpeta no existe, la crea automaticamente.
+#'
+#' @param id_estacion Cadena de caracteres que identifica la estacion
+#'   meteorologica. Los valores disponibles son NH0472, NH0910,
+#'   NH0046, NH0098 y NH0437.
+#' @param ruta Cadena de caracteres que indica la ruta donde
+#'   se guardara el archivo CSV.
+#'
+#' @return Un tibble con los datos de la estacion meteorologica.
+#'
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' leer_estacion("NH0437", "data-raw/NH0437.csv")
+#' leer_estacion("NH0472", "data-raw/NH0472.csv")
+#' }
+
 leer_estacion <- function(id_estacion, ruta) {
   
   # Lista de URLs disponibles

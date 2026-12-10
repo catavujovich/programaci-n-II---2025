@@ -1,3 +1,40 @@
+#' Grafico de temperatura media mensual
+#'
+#' Genera un grafico de lineas que muestra la temperatura media
+#' mensual de abrigo a 150 cm para una o mas estaciones meteorologicas.
+#' Permite personalizar los colores y el titulo del grafico.
+#' Los valores faltantes se reemplazan por la media mensual
+#' de la estacion, cuando esta se puede calcular.
+#'
+#' @param datos Data.frame con los datos de una o mas estaciones
+#'   meteorologicas. Debe contener las columnas id, fecha y
+#'   temperatura_abrigo_150cm.
+#' @param colores Vector de caracteres con los colores que se
+#'   utilizaran en el grafico. Por defecto es NULL, por lo que
+#'   se generan automaticamente.
+#' @param titulo Cadena de caracteres que indica el titulo
+#'   del grafico. Por defecto es "Temperatura".
+#'
+#' @return Un objeto ggplot que muestra la temperatura media
+#'   mensual para cada estacion meteorologica.
+#'
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' datos <- leer_estacion("NH0437", "data-raw/NH0437.csv")
+#'
+#' grafico_temperatura_mensual(datos)
+#'
+#' grafico_temperatura_mensual(datos, colores = "blue")
+#'
+#' grafico_temperatura_mensual(
+#'   datos,
+#'   colores = "red",
+#'   titulo = "Temperatura mensual NH0437"
+#' )
+#' }
+
 grafico_temperatura_mensual <- function(datos, colores = NULL, titulo = "Temperatura") {
   
   # Asegurar formato correcto de fecha y crear Mes y Estacion
