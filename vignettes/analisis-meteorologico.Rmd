@@ -1,0 +1,124 @@
+V---
+title: "Analisis de datos meteorologicos"
+author: "Catalina Vujovich"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Analisis de datos meteorologicos}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Introducción
+
+El paquete `catalinavujovich` permite descargar, leer, resumir
+y visualizar datos de distintas estaciones meteorológicas.
+
+El objetivo de esta viñeta es mostrar cómo utilizar las
+principales funciones del paquete mediante ejemplos.
+
+## Cargar el paquete
+
+```{r}
+library(catalinavujovich)
+```
+
+## 1. Lectura de datos meteorológicos
+
+La función `leer_estacion()` permite descargar y leer los
+datos de una estación meteorológica.
+
+Recibe el identificador de la estación y la ruta donde
+se guardará el archivo CSV.
+
+Si el archivo ya existe, lo lee directamente. En caso
+contrario, lo descarga.
+
+```{r, eval=FALSE}
+datos <- leer_estacion(
+  "NH0437",
+  "datos/NH0437.csv"
+)
+
+head(datos)
+```
+
+## 2. Datos incluidos en el paquete
+
+El paquete incluye un conjunto de datos llamado
+`datos_meteorologicos`, que contiene registros de cinco
+estaciones meteorológicas.
+
+```{r}
+head(datos_meteorologicos)
+```
+
+Podemos consultar sus dimensiones:
+
+```{r}
+dim(datos_meteorologicos)
+```
+
+## 3. Tabla resumen de temperatura
+
+La función `tabla_resumen_temperatura()` permite calcular
+medidas estadísticas de la temperatura para una o más
+estaciones meteorológicas.
+
+Las medidas calculadas son:
+
+- Cantidad de observaciones válidas.
+- Temperatura mínima.
+- Temperatura máxima.
+- Media.
+- Mediana.
+- Desviación estándar.
+
+### Resumen de una estación
+
+```{r, eval=FALSE}
+tabla_resumen_temperatura("NH0437")
+```
+
+### Resumen de varias estaciones
+
+```{r, eval=FALSE}
+tabla_resumen_temperatura(
+  c("NH0437", "NH0472")
+)
+```
+
+## 4. Gráfico de temperatura media mensual
+
+La función `grafico_temperatura_mensual()` permite visualizar
+la evolución de la temperatura media mensual de una o más
+estaciones meteorológicas.
+
+### Gráfico con los valores predeterminados
+
+```{r, fig.width=7, fig.height=5}
+grafico_temperatura_mensual(datos_meteorologicos)
+```
+
+### Gráfico con colores y título personalizados
+
+```{r, fig.width=7, fig.height=5}
+grafico_temperatura_mensual(
+  datos_meteorologicos,
+  colores = c("red", "blue", "green", "orange", "purple"),
+  titulo = "Evolucion mensual de la temperatura"
+)
+```
+
+## Conclusión
+
+El paquete `catalinavujovich` facilita el análisis de datos
+meteorológicos mediante funciones que permiten obtener
+los datos, calcular medidas estadísticas y visualizar
+la evolución de la temperatura a lo largo del tiempo.
